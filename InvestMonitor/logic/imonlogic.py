@@ -36,7 +36,7 @@ class XOrderData:
 class ImonLogic:
     tradingDaysASC:pandas.DatetimeIndex = None
     tradingDaysIsoASC:List[str] = None
-    all_deppos:List[XDepotPosition] = None
+    all_deppos:List[XDepotPosition] = None # enthält nur die Deppos, wo flag_displ==1
     all_orders:List[XDelta] = None
     all_sales:List[XDelta] = None
     all_purchases:List[XDelta] = None
@@ -61,7 +61,7 @@ class ImonLogic:
             # Reihenfolge von tradingDays übereinstimmen.
             ImonLogic.all_sales = [order for order in ImonLogic.all_orders if order.delta_stck < 0]
             ImonLogic.all_purchases = [order for order in ImonLogic.all_orders if order.delta_stck > 0]
-            alltickershistories = self._getHistoriesFromAPI(tickerlist)
+            alltickershistories:DataFrame = self._getHistoriesFromAPI(tickerlist)
             ImonLogic.tradingDaysASC = alltickershistories.index
             ImonLogic.tradingDaysIsoASC = [str(dtix)[:10] for dtix in ImonLogic.tradingDaysASC]
             self._provideDepposListWithPeriodIndependentData( alltickershistories )

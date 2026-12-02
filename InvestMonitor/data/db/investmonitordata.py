@@ -9,14 +9,14 @@ class InvestMonitorData( DatabaseCommon ):
     def __init__( self ):
         DatabaseCommon.__init__( self, DATABASE )
 
-    def getDepotPositions( self ) -> List[XDepotPosition]:
+    def getDepotPositions( self, flag_displ=1 ) -> List[XDepotPosition]:
         sql = "select pos.id, isin, ticker, wkn, basic_index, name, gattung, ter, waehrung, flag_acc, beschreibung, " \
               "toplaender, topsektoren, topfirmen, anteil_usa, letzte_aktualisierung, " \
               "dep.id as depot_id, dep.bank, dep.nr as depot_nr, dep.vrrkto as depot_vrrkto " \
               "from depotposition pos " \
               "inner join depot dep on dep.id = pos.depot_id " \
-              "where flag_displ = 1 " \
-              "order by wkn "
+              "where flag_displ = %d " \
+              "order by wkn " % flag_displ
         xlist = self.readAllGetObjectList( sql, XDepotPosition )
         return xlist
 
@@ -38,6 +38,16 @@ class InvestMonitorData( DatabaseCommon ):
               "from delta " \
               "where wkn = '%s' " \
               "order by delta_datum desc " % wkn
+        deltalist = self.readAllGetObjectList( sql, XDelta )
+        return deltalist
+
+    def getAllDeltas2( self, startDay:str, flag_displ=1 ) -> List[XDelta]:
+        sql = "select delta.wkn, delta_stck, delta_datum, preis_stck, verkauft_stck, verkaufskosten, " \
+              "round(delta_stck*preis_stck) as order_summe " \
+              "from delta delta " \
+              "inner join depotposition dp on dp.wkn = delta.wkn " \
+              "where delta_datum >= '%s' and dp.flag_displ = %d " \
+              "order by delta_datum asc " % (startDay, flag_displ)
         deltalist = self.readAllGetObjectList( sql, XDelta )
         return deltalist
 
@@ -228,7 +238,7 @@ class InvestMonitorData( DatabaseCommon ):
 ######################################################################################
 def test6():
     data = InvestMonitorData()
-    ll = data.getAllocatedCountries()
+    ll = data.getAllDeltas2("2020-01-01", flag_displ=1)
     print(ll)
 
 

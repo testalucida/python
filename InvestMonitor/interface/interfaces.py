@@ -130,7 +130,7 @@ class XDepotPosition( XBase ):
         self.dividend_paid_period = 0  # Die Summe der Dividenden, die für diese Depotposition in der eingestellten
                                        # Periode ausbezahlt wurde
         self.dividend_days:List[datetime.date] = None # die Tage, an denen in period die Ausschüttungen erfolgten
-        self.stueck = 0 # Restbestand (Käufe und Verkäufe saldiert)
+          # Restbestand (Käufe und Verkäufe saldiert)
         self.einstandswert_restbestand = 0 # Einstandswert des (Rest-)Bestandes, ermittelt nach der Formel:
                                       # Stückzahl * durchschnittlicher Stück-Kaufpreis
         self.preisprostueck = 0.0 # durchschnittl. Preis pro Stück nach der Formel: Gesamtkaufpreis / Stück
@@ -252,4 +252,17 @@ class XAllocReport(XBase):
         self.prozent: int = 0 # wie stark dieses Land (dieser Sektor) in wkn vertreten ist
         self.wert:int = 0 # Stück * akt. Kurs * self.prozent/100
         self.delta_kurs:float = 0.0 # Kursentwicklung in den letzten 14 Tagen
+
+class XDepotPerformanceData(XBase):
+    def __init__( self, valuedict:Dict=None ):
+        XBase.__init__( self )
+        self.title = ""
+        self.tradingDaysASC:pandas.DatetimeIndex = None
+        self.invest:List[int] = None
+        self.perform:List[int] = None
+        self.rendite:List[float] = None
+        self.summe_kaeufe = 0
+        self.wert_heute = 0
+        if valuedict:
+            self.setFromDict( valuedict )
 

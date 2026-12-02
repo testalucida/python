@@ -15,6 +15,7 @@ from base.basetablemodel import SumTableModel, BaseTableModel
 from base.basetableview import BaseTableView
 from base.messagebox import InfoBox, ErrorBox, QuestionBox
 from controller.currencyhistorycontroller import CurrencyHistoryController
+from controller.depotperformancecontroller import DepotPerformanceController
 from controller.filtercontroller import FilterController
 from controller.infopanelcontroller import InfoPanelController
 from generictable_stuff.okcanceldialog import OkDialog, OkCancelDialog
@@ -187,6 +188,7 @@ class MainController( QObject ):
         #self._filterController:FilterController = None
         self._filterControllerList:List[FilterController] = list()
         self._shutDownFilter:ShutDownFilter = None
+        self._depotPerformanceController:DepotPerformanceController = None
 
     def createMainWindow( self ) -> MainWindow:
         self._mainWin = MainWindow()
@@ -208,6 +210,7 @@ class MainController( QObject ):
         self._mainWin.show_sum_categories.connect(self.onShowSumCategories)
         self._mainWin.show_allocation_view.connect(self.onShowAllocations)
         self._mainWin.filter.connect(self.onFilter)
+        self._mainWin.show_portfolio_performance.connect(self.onShowPortfolioPerformance)
         try:
             poslist = self._logic.getDepotPositions( DEFAULT_PERIOD, DEFAULT_INTERVAL, MainController.IS_TEST )
             for xdepotpos in poslist:
@@ -255,22 +258,26 @@ class MainController( QObject ):
             # Filtern nach einzelnen Depotpositionen
             filterController.filter("deppos")
 
+    def onShowPortfolioPerformance( self ):
+        self._depotPerformanceController = DepotPerformanceController()
+        self._depotPerformanceController.showDepotPerformance()
+
     def onQuitApplication( self ):
         pass
         # for filterController in self._filterControllerList:
         #     filterController.closeWindows()
 
-    def saveDepotPositions( self ):
-        dplist:List[XDepotPosition] = list()
-        for ipCtrl in self._infoPanelCtrlList:
-            dplist.append(ipCtrl.getModel())
-        with open("depposlist.pickle", "wb") as file:
-            pickle.dump(dplist, file)
+    # def saveDepotPositions( self ):
+    #     dplist:List[XDepotPosition] = list()
+    #     for ipCtrl in self._infoPanelCtrlList:
+    #         dplist.append(ipCtrl.getModel())
+    #     with open("depposlist.pickle", "wb") as file:
+    #         pickle.dump(dplist, file)
 
-    def readDepotPositions( self ) -> List[XDepotPosition]:
-        with open("depposlist.pickle", "rb") as file:
-            dplist = pickle.load(file)
-        return dplist
+    # def readDepotPositions( self ) -> List[XDepotPosition]:
+    #     with open("depposlist.pickle", "rb") as file:
+    #         dplist = pickle.load(file)
+    #     return dplist
 
     def onSummeGesamtwerteChanged( self, delta:int ):
         """

@@ -29,8 +29,8 @@ class MultiSortDialog( BaseDialog ):
         l = self._layout
         r = 0
         lbl = FatLabel("Sortieren nach folgenden Spalten" )
-        lbl.setAlignment( Qt.AlignCenter )
-        l.addWidget( lbl, r, 0, 1, 2, Qt.AlignCenter )
+        lbl.setAlignment( Qt.AlignmentFlag.AlignCenter )
+        l.addWidget( lbl, r, 0, 1, 2, Qt.AlignmentFlag.AlignCenter )
         r += 1
         l.addWidget( HLine(), r, 0, 1, 2 )
         r += 1

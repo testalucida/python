@@ -159,7 +159,8 @@ class OkDialog( QDialog ):
         if row > 2: raise Exception( "OkDialog.addWidget() -- invalid row index: %d" % (row) )
         self._layout.addWidget( widget, row, 0 )
 
-
+    def setRowStretch( self, row:int, stretch:int ):
+        self._layout.setRowStretch(row, stretch)
 
 def testOkCancelDialog():
     def beforeAccept():

@@ -197,6 +197,7 @@ class IMonMenuBar( QMenuBar ):
     show_dividends_curr_year = Signal()
     show_currencies_history = Signal()
     show_allocation_view = Signal()
+    show_portfolio_performance = Signal()
     filter = Signal( str )
 
     def __init__(self):
@@ -207,6 +208,11 @@ class IMonMenuBar( QMenuBar ):
         self._menuIMon.addSeparator()
         self._actionBeenden = self._menuIMon.addAction( "Beenden" )
         self.addMenu( self._menuIMon )
+        #----
+        self._menuDepot = QMenu("Depot")
+        self._actionPortfolioPerformance = self._menuDepot.addAction("Depot-Performance anzeigen...")
+        self._actionPortfolioPerformance.triggered.connect(self.show_portfolio_performance.emit)
+        self.addMenu(self._menuDepot)
         #----
         self._menuDividends = QMenu( "Dividenden" )
         self._actionDividendsPeriod = self._menuDividends.addAction(
@@ -248,8 +254,6 @@ class IMonMenuBar( QMenuBar ):
         self._menuExtras.addSeparator()
         self._actionShowCurrenciesHistory = self._menuExtras.addAction( "Währungsverläufe anzeigen..." )
         self._actionShowCurrenciesHistory.triggered.connect( self.show_currencies_history.emit )
-
-
         self.addMenu( self._menuExtras )
         #---
 
@@ -266,7 +270,7 @@ class MainWindow( QMainWindow ):
     show_dividends_curr_year = Signal()
     show_currencies_history = Signal()
     show_allocation_view = Signal()
-    #show_allocation_selection = Signal()
+    show_portfolio_performance = Signal()
     filter = Signal( str )
 
     def __init__( self ):
@@ -282,6 +286,7 @@ class MainWindow( QMainWindow ):
         self._menuBar.show_allocation_view.connect(self.show_allocation_view.emit)
         #self._menuBar.filter.connect(self.onFilter)
         self._menuBar.filter.connect( self.filter.emit )
+        self._menuBar.show_portfolio_performance.connect(self.show_portfolio_performance.emit)
         self.setMenuBar( self._menuBar )
         self._toolBar = IMonToolBar()
         self.addToolBar( self._toolBar )

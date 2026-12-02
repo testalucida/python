@@ -202,13 +202,13 @@ class SearchWidget2( QWidget ):
         self.setLayout( l )
         l.setContentsMargins( 0, 0, 0, 0 )
         l.setSpacing( 0 )
-        l.addWidget( self._searchfield, alignment=Qt.AlignLeft )
+        l.addWidget( self._searchfield, alignment=Qt.AlignmentFlag.AlignLeft )
         self._btnCaseSensitive.setFixedSize( QSize(26, 26) )
         self._btnCaseSensitive.setFlat( True )
-        l.addWidget( self._btnCaseSensitive, alignment=Qt.AlignLeft )
+        l.addWidget( self._btnCaseSensitive, alignment=Qt.AlignmentFlag.AlignLeft )
         self._btnWholeWord.setFixedSize( QSize( 26, 26 ) )
         self._btnWholeWord.setFlat( True )
-        l.addWidget( self._btnWholeWord, alignment=Qt.AlignLeft )
+        l.addWidget( self._btnWholeWord, alignment=Qt.AlignmentFlag.AlignLeft )
 
     def setSearchFieldBackgroundColor( self, htmlColor:str ) -> None:
         self._searchfield.setBackgroundColor( htmlColor )

@@ -3,7 +3,6 @@ from typing import List
 
 from utfsymbols import symDELTA, symAVG
 
-
 class InfoPanelOrder( Enum ):
     Wkn = "WKN"
     Name = "Alphabetisch nach Name"
@@ -67,11 +66,6 @@ class Period( Enum ):
         for name in names:
             l.append( Period.__dict__[name].value )
         return l
-
-# class PeriodLenInDays( Enum ):
-#     oneDay = 1
-#     fiveDays = 5
-#     oneMonth =
 
 class Interval( Enum ):
     # 1m,2m,5m,15m,30m,60m,90m,1h,1d,5d,1wk,1mo,3mo
@@ -152,6 +146,25 @@ class Sektor(Enum):
 class AllocTyp(Enum):
     land = "Land"
     sektor = "Sektor"
+
+class Performance( Enum ):
+    wp_all = "alle Wertpapier-Arten"
+    etf = "Etf"
+    anleihe = "Anleihen"
+    gold = "Gold"
+    geld = "Geld"
+
+class AllowedPeriods:
+    """
+    Zeiträume, die für die Performance-Betrachtung zulässig sind
+    """
+    periodTexts = ["Anfang Jahr", "1 Jahr", "2 Jahre", "3 Jahre", "5 Jahre"]
+    periodEnums = [Period.currentYear, Period.oneYear, Period.twoYears, Period.threYears, Period.fiveYears]
+
+    @staticmethod
+    def getTextFromEnum(period:Period) -> str:
+        idx = AllowedPeriods.periodEnums.index(period)
+        return AllowedPeriods.periodTexts[idx]
 
 def test():
     p = Period.oneYear

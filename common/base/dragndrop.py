@@ -41,7 +41,7 @@ class DragWidgetsContainer( QWidget ):
         self._layout.removeWidget( widget )
         # todo -- was tun mit der Lücke?
 
-    def addWidget( self, widget: QWidget, row:int, col:int, rowspan=1, colspan=1, alignment=Qt.AlignCenter ):
+    def addWidget( self, widget: QWidget, row:int, col:int, rowspan=1, colspan=1, alignment=Qt.AlignmentFlag.AlignCenter ):
         self._layout.addWidget( widget, row, col, rowspan, colspan, alignment )
 
     def mousePressEvent( self, event ):
@@ -208,7 +208,7 @@ class ScrollArea( QScrollArea ):
         self.setHorizontalScrollBarPolicy( Qt.ScrollBarAlwaysOn )
         self.setWidgetResizable( True )
 
-    def addWidget( self, widget:QWidget, row:int, col:int, rowspan=1, colspan=1, alignment=Qt.AlignCenter ):
+    def addWidget( self, widget:QWidget, row:int, col:int, rowspan=1, colspan=1, alignment=Qt.AlignmentFlag.AlignCenter ):
         self._allPanels.addWidget( widget, row, col, rowspan, colspan, alignment )
 
 ############################################################
@@ -234,7 +234,7 @@ class ExampleWidget( QFrame ):
         ExampleWidget.nr += 1
         self._layout = BaseGridLayout()
         self.setLayout( self._layout )
-        self._layout.addWidget( self._lbl, 0, 0, 1, 1, alignment=Qt.AlignVCenter | Qt.AlignHCenter )
+        self._layout.addWidget( self._lbl, 0, 0, 1, 1, alignment=Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignHCenter )
 
     def getLabel( self ) -> str:
         return self._nr

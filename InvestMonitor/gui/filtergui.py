@@ -114,6 +114,7 @@ class FilterGroup( QFrame ):
     Jedes Kriterium wird durch eine FilterCheckBox dargestellt.
     Außerdem kann eine Überschrift über die Gruppe von Filterkriterien platziert werden.
     Jede Änderung einer FilterCheckBox führt zu einem filterSpecChanged-Signal.
+    Ein QFrame wird verwendet, weil ein Rahmen um die FilterGroup gezeichnet werden soll.
     """
     #filterSpecChanged = Signal(str, str, bool)
     """
